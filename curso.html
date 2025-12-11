@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        #klk{
+           width: 80%;
+           margin: 0 auto;
+           justify-content: center;
+           align-items: center;
+        }
+    </style>
+
+    <div>
+        <div>
+            <input type="text" id="url">
+            <p id="mensaje"></p>
+        </div>
+        <input type="submit" value="Enviar" onclick="Enviar();"> 
+    </div>
+    <div id="klk">
+
+    </div>
+    <script src="curso.js">
+        /*//alert("Hola");
+        const klk = document.getElementById("klk");
+
+        // 2. Array de URLs de imágenes
+        const imagenURLs = [
+            "https://www.zeitverschiebung.net/img/flag-icon-css/flags/4x3/do.svg",
+            "https://m.24timezones.com/static_images/es/santo-domingo.png",
+            "https://www.simvim.org/wp-content/uploads/2019/04/Repubblica-Dominicana.jpg"
+        ];
+
+        // Función corregida para cargar y mostrar todas las imágenes
+        function loadImages() {
+            // Verifica que el contenedor exista
+            if (!klk) {
+                console.error("Error: No se encontró el elemento con ID 'k1k'.");
+                return;
+            }
+
+            // Itera sobre cada URL en el array
+            Klk2();
+        }
+
+        // Llama a la función para ejecutar la carga de imágenes
+        loadImages();
+
+        function Klk2(){
+            imagenURLs.forEach(url => {
+                // 1. Crea un nuevo elemento <img>
+                let im = document.createElement("img");
+                
+                // 2. Asigna la URL al atributo src de la imagen
+                im.src = url;
+
+                // 3. Añade estilos básicos (Tailwind CSS)
+                im.classList.add("w-full", "sm:w-1/3", "md:w-1/4", "object-cover", "rounded-lg", "shadow-md", "hover:shadow-xl", "transition-shadow");
+                im.style.maxHeight = '150px';
+
+                // 4. CORRECCIÓN CLAVE: Agrega el elemento <img> al contenedor "k1k".
+                // NO se necesita asignar el resultado de appendChild a una propiedad 'src' del contenedor.
+                k1k.src = im;
+                 alert("Hola");
+            });
+        }*/
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="text/javascript">
+        /*let contact = {
+        _age: 36,
+        firstName : "David",
+        lastName : "Taylor",
+        get fullName() {return `${this.firstName} ${ this.lastName}`;},
+        get age() { return this._age;},
+        set age(a) { if( a > 0) this._age = a;}
+    };
+    let keys = Object.keys(contact);
+    
+    for(x in keys){
+        console.log(keys[x]);
+    }*/
+
+    /*let contact = {};
+    Object.defineProperty(contact, "_age", {
+        value: 36,
+        writable: true,
+        enumerable: false,
+        configurable: true
+    });
+    Object.keys(contact);
+    console.log(contact._age);*/
+
+    /*let circulo = function(x,y){
+        let obj = {};
+        obj.x = x;
+        obj.y = y;
+        return obj;
+    }
+
+    let punto1 = circulo(50,50);
+    let punto2 = circulo(100,100);
+
+    console.log(punto1.y);*/
+
+   /* let klk = {
+        hola: "saludo",
+        nombre: "Angel Francis"
+    };
+
+    let copia = Object.values(klk);
+
+    console.log(copia);*/
+    
+    /*let Vehiculo = function(id, placa, modelo){
+        this.setPosition = function(placa, modelo){
+            this.time = Date.now();
+            this.id = id;
+            this.placa = placa;
+            this.modelo = modelo;
+        };
+    }
+
+    let klk = new Vehiculo(200, "AL2000", "BMW");
+    klk.setPosition( "AL2001", "BMW");
+    console.log(klk);*/$
+
+    /*let Vehicle = function(initialData){
+    let {id, latitude, longitude} = initialData;
+    this.setPosition = function(latitude, longitude) {
+            this.time = Date.now();
+            this.longitude = longitude;
+            this.latitude = latitude;
+        };
+        this.id = id;
+        this.status = "unavailable"; 
+        this.setPosition(latitude, longitude);
+    };
+    let vehicle1 = new Vehicle({id: "AL1024", latitude: 59.367647, longitude: 18.213451});
+    let vehicle2 = new Vehicle({longitude: 18.213423, latitude: 59.367628, id: "AL1024"});
+
+    console.log(vehicle1);
+    console.log(vehicle2);*/
+
+    /*let Vehicle = function({id, latitude, longitude}){
+    this.setPosition = function({latitude, longitude}) {
+        this.time = Date.now();
+        this.longitude = longitude;
+        this.latitude = latitude;
+    };
+    this.getPosition = function() {
+        return {
+            latitude: this.latitude,
+            longitude: this.longitude
+        };
+    };
+    this.id = id;
+    this.status = "unavailable";
+    this.setPosition({latitude, longitude});
+};
+let vehicle1 = new Vehicle({id: "AL1024", latitude: 59.367647, longitude: 18.213451});
+let vehicle2 = new Vehicle({longitude: 18.213423, latitude: 59.367628, id: "AL1024"});
+
+ console.log(vehicle1.setPosition);*/
+
+
+ /*class vehiculo{
+    constructor({id, placa}){
+        this.setPosition = function({id, placa}){
+
+        }
+    }
+ }*/
+
+ /*class Vehicle {
+ constructor({id, latitude, longitude}){
+    this.setPosition = function({latitude, longitude}) {
+        this.time = Date.now();
+        this.longitude = longitude;
+        this.latitude = latitude;
+    };
+    this.getPosition = function() {
+        return {
+            latitude: this.latitude,
+            longitude: this.longitude
+        };
+    };
+    this.id = id;
+        this.status = "unavailable";
+    this.setPosition({latitude, longitude});
+    };
+};
+let vehicle1 = new Vehicle({id: "AL1024", latitude: 59.367647, longitude: 18.213451});
+let vehicle2 = new Vehicle({longitude: 18.213423, latitude: 59.367628, id: "AL1024"});
+
+console.log(vehicle1.getPosition());*/
+
+
+/*class Vehicle {
+    constructor(str){
+        console.log(str);
+    };
+    Saludar(){
+        console.log("Hi")
+    }
+};
+
+Vehicle.Saludar();*/
+
+/*class AlmostEmptyClass {
+    constructor(sth) {
+        console.log(sth);
+    };
+    sayHi() {
+        console.log("Hi!")
+    };
+};
+let almostEmptyObject = new AlmostEmptyClass(120); // -> 120
+almostEmptyObject.sayHi(); // -> Hi!*/
+
+
+        class Persona{
+            constructor(name){
+                this.name = name;
+            }
+            Saludar(){
+                alert("Hola " + this.name);
+            }
+        }
+
+        let persona = new Persona("Angel");
+        persona.Saludar();
+
+    </script>
+</body>
+</html>

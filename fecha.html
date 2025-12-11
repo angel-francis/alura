@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <style>
+      #root{
+        display: flex;
+        box-sizing: content-box;
+        flex-wrap: wrap;
+        width: 300px;
+        background-color: aqua;
+        justify-content: space-between;
+      }
+      #presiona{
+        cursor: pointer;
+      }
+      #ocultar{
+        cursor: pointer;
+      }
+      .cuadros{
+        width: 400px;
+        height: 400px;
+        border: 1px solid black;
+        display: flex;
+        justify-content:center;
+        align-items: center;
+        overflow: hidden;
+      }
+      .caja{
+        width: 80px;
+        height: 80px;
+        border: 1px solid red;
+        margin: 5px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      }
+      .despegue{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 380px;
+      }
+    </style>
+
+<input type="text" id="entrada1" placeholder="Nombre">
+<input type="text" id="entrada2" placeholder="Apellido">
+<input type="submit" value="Enviar" onclick="Klk();">
+
+<a href="" id="enlace" onclick="Enla();">Enlace</a>
+<div id="root">
+
+</div>
+
+<div class="cuadros">
+    <div class="despegue">
+      <div class="caja"></div>
+      <div class="caja"></div>
+      <div class="caja"></div>
+      <div class="caja"></div>
+      <div class="caja"></div>
+      <div class="caja"></div>
+      <div class="caja"></div>
+      <div class="caja"></div>
+    </div>
+</div>
+
+<img src="" alt="" id="imagen" style="transition: 2s;">
+<p id="presiona">preciona</p>
+<p id="ocultar">Ocultar</p>
+
+
+<p id="persona"></p>
+
+    <script src="fecha.js">
+
+        //let entrada1 = document.getElementById("entrada1").value;
+        //let entrada2 = document.getElementById("entrada2").value;
+        /*let root = document.getElementById("root");
+
+        let nombre = [];
+
+        function Klk(){
+        let entrada1 = document.getElementById("entrada1").value;
+        let entrada2 = document.getElementById("entrada2").value;
+
+        nombre.push(entrada1, entrada2);
+
+         Iterar();
+
+        }
+
+        function Iterar() {
+            root.innerTHML = ``;
+            nombre.forEach(element, index=> {
+                root.innerTHML = `<ul>
+                                    <li>${element} ${index}</li>
+                                 </ul>`;
+            });
+        }*/
+    </script>
+</body>
+</html>

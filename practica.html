@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <input type="text" id="campo1">
+        <input type="text" id="campo2">
+    </div>
+    <div>
+        <ul id="mensaje">
+        </ul>
+    </div>
+    <div>
+        <input type="submit" value="Enviar" onclick="Validar();">
+    </div>
+
+
+    <script type="text/JavaScript">
+        const campo1 = document.getElementById("campo1");
+            const campo2 = document.getElementById("campo2");
+            let mensaje = document.getElementById("mensaje");
+
+            function Validar(){
+                 if(!campo1.value.trim()){
+                campo1.value.trim();
+                alert("Sin espacios");
+            }else{
+                alert("No tenia espacio");
+            }
+            }
+        //alert("Hola");
+        /*let nombre = [];
+        function Validar(){
+
+            if(campo1.value.length === 0 || campo2.value.length === 0){
+                alert("Todos los campos son requeridos");
+            }else{
+                nombre.push(campo1.value, campo2.value);
+                mensaje.innerHTML = "";
+                
+              nombre.array.forEach(element, element2 => {
+                mensaje.innerHTML = `<li>${element} - ${element2}</li>`;
+                //campo1.value="";
+                //.value = "";
+              });
+            }
+        }
+
+        Validar();*/
+    </script>
+</body>
+</html>

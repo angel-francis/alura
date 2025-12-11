@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de PDF con jsPDF</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de la librería jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* Estilo base para la fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Estilos personalizados para el botón */
+        #generatePdfBtn {
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        #generatePdfBtn:hover {
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3), 0 4px 6px -4px rgba(37, 99, 235, 0.1);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-2xl bg-white rounded-xl shadow-2xl p-8 space-y-6">
+        <header class="text-center">
+            <h1 class="text-3xl font-extrabold text-gray-800">Generador de Documentos PDF</h1>
+            <p class="text-gray-500 mt-2">Usando JavaScript y la librería jsPDF para crear contenido dinámico.</p>
+        </header>
+
+        <section id="contentToGenerate" class="border border-gray-200 p-6 rounded-lg bg-gray-50">
+            <h2 class="text-xl font-semibold text-blue-600 mb-4">Contenido a Generar (Ejemplo)</h2>
+            <p class="text-sm text-gray-700 leading-relaxed">
+                Este texto y la tabla se incluirán en el archivo PDF de ejemplo. La librería jsPDF permite agregar texto, imágenes, formas y tablas de manera programática en un documento PDF.
+            </p>
+            
+            <div class="mt-4 overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-300 rounded-lg">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="py-2 px-4 border-b text-left text-xs font-medium text-gray-600 uppercase">#</th>
+                            <th class="py-2 px-4 border-b text-left text-xs font-medium text-gray-600 uppercase">Concepto</th>
+                            <th class="py-2 px-4 border-b text-left text-xs font-medium text-gray-600 uppercase">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Las filas de la tabla se mantendrán en el HTML como ejemplo, pero en el PDF se generarán con `autoTable` -->
+                        <tr>
+                            <td class="py-2 px-4 border-b text-sm text-gray-800">1</td>
+                            <td class="py-2 px-4 border-b text-sm text-gray-800">Producto A</td>
+                            <td class="py-2 px-4 border-b text-sm text-gray-800">$100.00</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 px-4 border-b text-sm text-gray-800">2</td>
+                            <td class="py-2 px-4 border-b text-sm text-gray-800">Servicio B</td>
+                            <td class="py-2 px-4 border-b text-sm text-gray-800">$50.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="flex justify-center">
+            <button id="generatePdfBtn" class="px-8 py-3 bg-blue-600 text-white font-bold text-lg rounded-full hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Generar y Descargar PDF
+            </button>
+        </div>
+        
+        <div id="messageBox" class="text-center p-3 text-sm text-green-700 bg-green-100 rounded-lg hidden"></div>
+    </div>
+
+    <script>
+        // Importamos la clase jsPDF del global window
+        const { jsPDF } = window.jspdf;
+        
+        // Función para agregar la librería jspdf-autotable (para tablas)
+        function loadAutoTable() {
+            return new Promise((resolve, reject) => {
+                // Verificar si autoTable ya está cargado
+                if (typeof window.jspdf.jsPDF.autoTable !== 'undefined') {
+                    resolve();
+                    return;
+                }
+                
+                // Si no está cargado, lo cargamos dinámicamente
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+
+        // Función principal para generar el PDF
+        async function generatePDF() {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.classList.add('hidden');
+            
+            try {
+                // 1. Cargar el plugin autoTable para manejar tablas (asíncrono)
+                await loadAutoTable();
+
+                // 2. Inicializar jsPDF
+                // 'p' = portrait (vertical), 'mm' = milímetros, 'a4' = tamaño de página
+                const doc = new jsPDF('p', 'mm', 'a4');
+                let y = 10; // Posición vertical inicial (en mm)
+                const margin = 15; // Margen lateral
+
+                // 3. Título del Documento
+                doc.setFontSize(22);
+                doc.setTextColor(30, 30, 30); // Color oscuro
+                doc.text('Reporte de Ejemplo con jsPDF', margin, y);
+                y += 10;
+
+                // 4. Fecha de Generación
+                doc.setFontSize(10);
+                doc.setTextColor(100, 100, 100);
+                doc.text(`Fecha: ${new Date().toLocaleDateString('es-ES')}`, margin, y);
+                y += 10;
+
+                // 5. Contenido de Párrafo
+                doc.setFontSize(12);
+                doc.setTextColor(50, 50, 50);
+                const longText = 'Este documento ha sido generado dinámicamente utilizando la librería jsPDF. Esta herramienta es esencial para exportar reportes, facturas o cualquier otro documento estructurado directamente desde el lado del cliente (navegador). La función de autoTable se utiliza para manejar tablas complejas y asegurar que el contenido se divida correctamente entre páginas si es necesario.';
+                
+                // La función splitTextToSize divide el texto para que quepa dentro del ancho de página
+                const textLines = doc.splitTextToSize(longText, doc.internal.pageSize.getWidth() - 2 * margin);
+                doc.text(textLines, margin, y);
+                y += (textLines.length * 7) + 10; // 7 es una estimación de la altura de línea
+
+                // 6. Generación de Tabla con AutoTable
+                // Si y está cerca del final de la página, saltar a la siguiente
+                if (y > 270) { // Un valor cerca del final de la página A4 (297mm)
+                    doc.addPage();
+                    y = 15;
+                }
+
+                // Datos de la tabla
+                const head = [['#', 'Concepto', 'Valor', 'Descripción']];
+                const data = [
+                    [1, 'Licencia Pro', '$250.00', 'Licencia de uso anual para el software.'],
+                    [2, 'Soporte Técnico', '$75.00', 'Servicio de soporte por 3 meses.'],
+                    [3, 'Consultoría', '$120.00', 'Sesión de consultoría de 2 horas.'],
+                ];
+
+                doc.setFontSize(14);
+                doc.setTextColor(30, 30, 30);
+                doc.text('Detalles de la Transacción', margin, y);
+                y += 5;
+
+                doc.autoTable({
+                    startY: y,
+                    head: head,
+                    body: data,
+                    theme: 'striped', // Estilo de la tabla
+                    styles: { fontSize: 10, cellPadding: 3 },
+                    headStyles: { fillColor: [37, 99, 235], textColor: 255, fontStyle: 'bold' }, // Azul fuerte
+                    margin: { left: margin, right: margin },
+                    didDrawPage: (data) => {
+                        // Pie de página en cada página
+                        doc.setFontSize(10);
+                        doc.setTextColor(150);
+                        doc.text(`Página ${data.pageNumber}`, doc.internal.pageSize.getWidth() - margin, doc.internal.pageSize.getHeight() - 10);
+                    }
+                });
+
+                // Actualizar la posición Y después de la tabla
+                y = doc.lastAutoTable.finalY + 10;
+                
+                // 7. Mensaje Final
+                if (y > doc.internal.pageSize.getHeight() - 20) {
+                    doc.addPage();
+                    y = 15;
+                }
+                doc.setFontSize(11);
+                doc.text('Gracias por utilizar nuestro sistema de generación de documentos.', margin, y);
+
+
+                // 8. Guardar (Descargar) el PDF
+                doc.save('reporte_generado_js.pdf');
+
+                // Mostrar mensaje de éxito
+                messageBox.textContent = '¡El archivo PDF ha sido generado y descargado con éxito!';
+                messageBox.classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error al generar el PDF:', error);
+                messageBox.classList.remove('bg-green-100', 'text-green-700');
+                messageBox.classList.add('bg-red-100', 'text-red-700');
+                messageBox.textContent = `Error: No se pudo generar el PDF. Revise la consola. ${error.message}`;
+                messageBox.classList.remove('hidden');
+            }
+        }
+
+        // 9. Asignar evento al botón
+        document.getElementById('generatePdfBtn').addEventListener('click', generatePDF);
+    </script>
+</body>
+</html>

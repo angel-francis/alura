@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        #pulsar{
+            cursor: pointer;
+            background-color: blue;
+            color: #fff;
+            width: 100px;
+            text-align: center;
+        }
+        #pulsar2{
+            cursor: pointer;
+            background-color: red;
+            color: #fff;
+            width: 100px;
+            text-align: center;
+        }
+        #img{
+        width: 300px;
+        height: 350px;
+        display: flex;
+        overflow: hidden;
+        }
+        img{
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            transition: 5s ease all;
+        }
+      
+
+
+    </style>
+    <div id="img">
+
+    </div>
+    <p id="pulsar">Pulsa aqui</p>
+     <p id="pulsar2">Pulsa atras</p>
+
+    <input type="submit" value="Enviar" onclick="Numeros();">
+    <script src="Api.js"></script>
+</body>
+</html>

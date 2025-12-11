@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: content-box;
+    }
+    body{
+        background: rgb(120, 197, 197);
+    }
+
+    .caja{
+        width: 350px;
+        margin: 0 auto;
+        border-radius: 8px;
+        padding: 20px;
+        background-color: #ffffff;
+        margin-top: 10%;
+        box-shadow: 2px 2px 30px rgba(0, 0, 0, 0.2);
+    }
+    input{
+        width: 300px;
+        padding: 10px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .div{
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    #enviar{
+        background: green;
+        color: #ffffff;
+        font-weight: bold;
+        font-size: 20px;
+        border: none;
+    }
+    .hilo{
+        text-align: center;
+    }
+   </style>
+
+   <div class="caja">
+    <div class="hilo">
+        <div>
+            <h1 style="margin-bottom: 10px; color: rgb(120, 197, 197);">Iniciar sesion</h1>
+        </div>
+        <div >
+         <input class="div" type="text" id="nombre" placeholder="Nombre">
+    </div>
+    <div>
+        <input class="div" type="text" id="apellido" placeholder="Apellido">
+    </div>
+         <label for="" id="mensaje"></label>
+         <input id="enviar" class="div" type="submit" value="Enviar" onclick="Klk()">
+         <div>
+            <p>No tienes una cuenta? <a href="">Registrate</a></p>
+         </div>
+    </div>
+   </div>
+
+
+    <script type="text/javascript">
+
+        //const id = document.getElementById("klk");
+        /*let nombre = "Angel Francis";
+
+        function Hola(){
+            id.innerHTML = nombre;
+        }*/
+
+        /*let constante = {
+            nombre: "Angel",
+            Apellido: "Francis"
+        }
+
+        console.log(constante.nombre);
+
+
+       /*let test = {
+            nr: 10, 
+            b: false, 
+            str: "uno dos tres", 
+            arr: [10, 20, 30], 
+            obj: {
+                x: 10, 
+                y: 20
+            }, 
+        fn: function(arg) {console.log(arg)} 
+        };
+        test.fn(test.arr[0]);*/
+        /*let contact = {
+            email_1: "RonaldSMurphy@freepost.org",
+            email_2: "rsmurphy@briazz.com"
+        };
+        for(i=1; i<=2; i++) {
+            let key = "email_" + i;
+            console.log(key);
+            console.log(contact[key]);
+        }*/
+
+        /*let contacto = {
+            Nombre: "Angel Francis",
+            Telefono: "809-256-5189"
+        }
+
+        for(x in contacto){
+            id.innerHTML = `<li>${x} : ${contacto[x]}</li>`;
+        }*/
+
+        /*const contact = {};
+
+        contact.name = "angel Francis";
+        contact.numero = "8092565189";
+
+        for(x in contact){
+            console.log(`${contact} : ${contact[x]}`);
+        }*/
+
+
+        /*let point0 = {x:10, y: 20 };
+        let point1 = point0;    // copy reference
+        let point2 = {};
+        Object.assign(point2, point0);  //  copy properties into the new object
+        console.log(point2.x);
+        console.log(point2.y);
+        console.log(point1 === point0); // true
+        console.log(point1.y); // false*/
+
+        //Los tres puntos copia las propiedades de un array
+        /*let conta = {nombre: "Angel Francis", color: "Prieto"};
+        let cont = {tama: "mediano", casa: "alquilada"};
+        let point1 = {...conta, ...cont};
+        console.log(point1.color);
+        console.log(point1.casa);*/
+       /* let deepClone = function(obj) {
+    let newObj = {...obj};
+    for(property in newObj) {
+        if(typeof newObj[property] === "object") {
+            newObj[property] = deepClone(newObj[property]);
+        }
+    }
+    return newObj;
+}*/
+
+/*let circle = {
+    radius: 100,
+    center: {
+        x:0,
+        y:0,
+        show(){console.log(`${this.x}, ${this.y}`)}
+    }
+}
+circle.center.show();*/
+
+/*let contact = {
+    _age: 36,
+   firstName : "David",
+    lastName : "Taylor",
+    get fullName() {return `${this.firstName} ${ this.lastName}`;},
+    get age() { return this._age;},
+    set age(a) { if( a > 0) this._age = a;}
+};
+console.log(contact.fullName);
+contact.age = -20;
+console.log(contact.age);*/
+
+
+    function Klk(){
+
+    let nombre= document.getElementById("nombre").value;
+    let apellido= document.getElementById("apellido").value;
+    let mensaje = document.getElementById("mensaje");
+
+    if(nombre.length === 0){
+        mensaje.innerHTML = "Dijite un nombre";
+        mensaje.style.color = "red";
+        mensaje.style.fontWeight = "bold";
+    }else{
+        let contacto = {
+        name : nombre,
+        last_name : apellido,
+        get persona() {return `${this.name} ${ this.last_name} ${" Cabra"}`;}
+    }
+
+        mensaje.innerHTML = contacto.persona;
+        mensaje.style.color = "green";
+        mensaje.style.fontWeight = "bold";
+    }
+    }
+
+    export function Circulo(x, y){
+        let obj = {};
+        obj.x = x;
+        obj.y = y;
+        return obj;
+    }
+        
+       
+    </script>
+</body>
+</html>
